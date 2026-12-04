@@ -73,6 +73,13 @@ article.post header { margin-bottom: 2.5rem; }
 .tags { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 3rem; }
 .tags span + span::before { content: ' · '; }
 
+.upcoming { margin-top: 4rem; }
+.upcoming ul { list-style: none; padding: 0; margin: 0; }
+.upcoming li { padding: 0.9rem 0; border-top: 1px dashed var(--line); }
+.upcoming li:last-child { border-bottom: 1px dashed var(--line); }
+.upcoming .title { font-family: var(--serif); font-size: 1.05rem; color: var(--muted); }
+.upcoming p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
 .comments { margin-top: 4rem; }
 
 .song { padding: 1.25rem 0; border-top: 1px solid var(--line); }

@@ -2,10 +2,25 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
+import { upcoming } from '../../data/upcoming';
 const posts = await getPosts();
 ---
 <Base title="Writing">
   <h1>Writing</h1>
   <p class="intro">读书心得、生活随笔。Reading notes and life.</p>
   <PostList posts={posts} />
+
+  {upcoming.length > 0 && (
+    <section class="upcoming">
+      <p class="section-label">待写清单 · Coming up</p>
+      <ul>
+        {upcoming.map((item) => (
+          <li lang={item.lang === 'zh' ? 'zh-Hans' : 'en'}>
+            <span class="title">{item.title}</span>
+            {item.note && <p>{item.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
