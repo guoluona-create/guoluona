@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+const posts = (await getPosts()).slice(0, 8);
+---
+<Base>
+  <p class="intro">
+    Hi, I'm Luona. This is where I keep what I'm reading, writing, and singing.<br />
+    这里记录我读过的书、经历的事，和写下的歌。
+  </p>
+  <h2 class="section-label">Recent writing</h2>
+  <PostList posts={posts} />
+  <p class="meta" style="margin-top:1.5rem"><a href="/writing/">All writing →</a></p>
+</Base>

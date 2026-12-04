@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { songs } from '../data/songs';
+---
+<Base title="Music">
+  <h1>Music</h1>
+  <p class="intro">Songs I write and sing as Jiaoren. 我以 Jiaoren 之名写的歌。</p>
+  {songs.length === 0 && <p class="empty">First songs coming soon.</p>}
+  {songs.map((s) => (
+    <div class="song">
+      <div class="meta">{s.date}</div>
+      <h3>{s.title}</h3>
+      {s.note && <p>{s.note}</p>}
+      {s.embed && <iframe src={s.embed} height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title={s.title}></iframe>}
+      {s.audio && <audio controls preload="none" src={s.audio}></audio>}
+    </div>
+  ))}
+</Base>

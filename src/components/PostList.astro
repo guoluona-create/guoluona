@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
+const { posts } = Astro.props as { posts: CollectionEntry<'posts'>[] };
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li lang={p.data.lang === 'zh' ? 'zh-Hans' : 'en'}>
+      <div class="meta">{formatDate(p.data.date)}</div>
+      <a class="title" href={`/writing/${p.id}/`}>{p.data.title}</a>
+      {p.data.description && <p>{p.data.description}</p>}
+    </li>
+  ))}
+</ul>
