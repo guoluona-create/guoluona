@@ -32,9 +32,4 @@ export const upcoming: Upcoming[] = [
     lang: 'zh',
     note: '持续工程。',
   },
-  {
-    title: '转一篇我妈妈的叙事',
-    lang: 'zh',
-    note: '间接地，也是我的成长过程。',
-  },
 ];
